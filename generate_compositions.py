@@ -3,7 +3,7 @@ import re
 import asl
 from asl import osl
 import numerals
-import unicodedata
+import ucd
 
 for forms in osl.forms_by_name.values():
   for form in forms:
@@ -59,9 +59,9 @@ for name, forms in osl.forms_by_name.items():
         continue
       if form.unicode_pua:
         continue
-      if any(unicodedata.category(c) == 'Cn' for c in xsux):
+      if any(ucd.gc(c) == 'Cn' for c in xsux):
         raise ValueError(f"Unassigned characters in {form}")
-      if any(unicodedata.category(c) == 'Co' for c in xsux):
+      if any(ucd.gc(c) == 'Co' for c in xsux):
         print(f"Private use characters in {form}")
         continue
       if "X" in xsux:
