@@ -225,10 +225,11 @@ for composition, encodings in compositions.items():
   if re.match('^1\D', composition):
     if composition[1:] in compositions:
       if encodings[0] != compositions[composition[1:]][0]:
-        if composition in ('1iku', "1šargal"):
+        if composition in ('1iku', "1šargal", "1uš"):
           # Borger gives iku as a reading for 𒃷 in 𒀸𒃷.  Friberg sees that as
           # a determinative, and transcribes it 1iku GAN2.  Shrug.
           # Conversely our šargal numerals contain the 𒃲.
+          # 1uš for 1(u@c) collides with uš.  Sigh.
           continue
         raise ValueError(f"Inconsistent numeric readings: {composition}={encodings[0]},"
                          f" {composition[1:]}={compositions[composition[1:]][0]}")
