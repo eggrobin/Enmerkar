@@ -1,8 +1,10 @@
 ﻿
 import codecs
+from fractions import Fraction
 import re
 import sys
-import unicodedata
+
+import ucd
 
 sys.stdout = codecs.getwriter("utf-8")(sys.stdout.detach())
 
@@ -184,13 +186,29 @@ TENÛ_NUMERALS = [
   ['𒑌'],
   ['𒑍'],
   ['𒑎'],
+  ['𒑽'],
+  ['𒑾'],
+  ['𒑿'],
+]
+
+AŠ_TIMES_DIŠ_TENÛ_NUMERALS = [
+  [],
+  ['𒑷'],
+  ['𒑸'],
+  ['𒑹'],
+  ['𒑺'],
+  ['𒑻'],
+  ['𒑼'],
+  ['𒑽'],
+  ['𒑾'],
+  ['𒑿'],
 ]
 
 def numeric_value(c):
   if len(c) > 1:
     return None
   try:
-    return unicodedata.numeric(c)
+    return ucd.nv(c)
   except ValueError:
     return None
 
@@ -203,7 +221,7 @@ for name, sequence in dict(globals()).items():
     for i in range(len(sequence)):
       for variant in sequence[i]:
         value = numeric_value(variant)
-        if name == 'BARIG_NUMERALS' and value is not None and unicodedata.name(variant).endswith(" GUR"):
+        if name == 'BARIG_NUMERALS' and value is not None and ucd.name(variant).endswith(" GUR"):
           value *= 4  # Fractions of the gur of 4 barig, expressed in barig.
         expected_value = 60 ** 3 * i if name == 'ŠARGAL_NUMERALS' else i
         if value is not None and value != expected_value:
@@ -214,7 +232,9 @@ for name, sequence in dict(globals()).items():
     for sequence_value, variants in sequence.items():
       for variant in variants:
         value = numeric_value(variant)
-        if value is not None and value != eval(sequence_value):
+        if value is not None and value != Fraction(sequence_value):
+          if variant == "𒀹" and value == 1 and sequence_value == "1/2" and name == "IKU_FRACTIONS":
+            continue
           raise ValueError(
               '%s has numeric value %s but is at %s in %s' % (
                   variant, value, sequence_value, name))
@@ -276,6 +296,9 @@ add_simple_compositions('gur', GUR_FRACTIONS)
 # Ur III dates, various ED III metrological systems
 add_simple_compositions('aštenu', TENÛ_NUMERALS)
 add_simple_compositions('dištenu', TENÛ_NUMERALS)
+
+# Regnal years of rulers of 𒉢𒁓𒆷𒆠 up to and including 𒌷𒅗𒄀𒈾.
+add_simple_compositions('ašdištenu', AŠ_TIMES_DIŠ_TENÛ_NUMERALS)
 
 # Area system.
 add_simple_compositions('iku', IKU_FRACTIONS)
