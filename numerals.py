@@ -19,6 +19,12 @@ BASIC_FRACTIONS = {
   "1/6": ['𒑡'],
 }
 
+CURVED_BASIC_FRACTIONS = {
+  "1/2": ['𒖓'],
+  "1/3": ['𒑝', '𒖘'],
+  "2/3": ['𒑞', '𒖙'],
+}
+
 # For these we provide both the 3-row and the 2-row variants, the first one
 # being the 3-row one, described as the normal Babylonian form in Friberg
 # (2007), 0.4 f.  See also Friberg p. 50-52.
@@ -39,9 +45,23 @@ DIŠ_NUMERALS = [
   ['𒐎', '𒑆'],
 ]
 
+CURVED_DIŠ_NUMERALS = [
+  [],
+  ['𒕙'],
+  ['𒕚'],
+  ['𒕛'],
+  ['𒕜'],
+  ['𒕝'],
+  ['𒕞'],
+  ['𒕟'],
+  ['𒕠'],
+  ['𒕡'],
+]
+
 # Only the first five are used as part of the counting number systems, the rest
 # appear as BÙR.  We still put them in this list so that the signs may be
 # referred to by name as a ligature of multiple U signs.
+# P.-S.: Also, Assyria exists.
 U_NUMERALS = [
   [],
   ['𒌋'],
@@ -53,6 +73,19 @@ U_NUMERALS = [
   ['𒐒', '𒑬'],
   ['𒐓', '𒑭'],
   ['𒐔', '𒑮'],
+]
+
+CURVED_U_NUMERALS = [
+  [],
+  ['𒕢'],
+  ['𒕣'],
+  ['𒕤'],
+  ['𒕥'],
+  ['𒕦'],
+  ['𒕧'],
+  ['𒕨'],
+  ['𒕩'],
+  ['𒕪'],
 ]
 
 GÉŠ_NUMERALS = [
@@ -68,6 +101,19 @@ GÉŠ_NUMERALS = [
   ['𒐝'],
 ]
 
+CURVED_GÉŠ_NUMERALS = [
+  [],
+  ['𒕫'],
+  ['𒕬'],
+  ['𒕭'],
+  ['𒕮'],
+  ['𒕯'],
+  ['𒕰'],
+  ['𒕱'],
+  ['𒕲'],
+  ['𒕳'],
+]
+
 GEŠʾU_NUMERALS = [
   [],
   ['𒐞'],
@@ -75,6 +121,15 @@ GEŠʾU_NUMERALS = [
   ['𒐠'],
   ['𒐡'],
   ['𒐢'],
+]
+
+CURVED_GEŠʾU_NUMERALS = [
+  [],
+  ['𒕴'],
+  ['𒕵'],
+  ['𒕶'],
+  ['𒕷'],
+  ['𒕸'],
 ]
 
 ŠÁR_NUMERALS = [
@@ -90,6 +145,19 @@ GEŠʾU_NUMERALS = [
   ['𒐫'],
 ]
 
+CURVED_ŠÁR_NUMERALS = [
+  [],
+  ['𒕹'],
+  ['𒕺'],
+  ['𒕻'],
+  ['𒕼'],
+  ['𒕽'],
+  ['𒕾'],
+  ['𒕿'],
+  ['𒖀'],
+  ['𒖁'],
+]
+
 ŠARʾU_NUMERALS = [
   [],
   ['𒐬'],
@@ -97,6 +165,15 @@ GEŠʾU_NUMERALS = [
   ['𒐮', '𒐯'],
   ['𒐰'],
   ['𒐱'],
+]
+
+CURVED_ŠARʾU_NUMERALS = [
+  [],
+  ['𒖂'],
+  ['𒖃'],
+  ['𒖄'],
+  ['𒖅'],
+  ['𒖆'],
 ]
 
 ŠARGAL_NUMERALS = [
@@ -126,6 +203,19 @@ AŠ_NUMERALS = [
   ['𒐇'],
 ]
 
+CURVED_AŠ_NUMERALS = [
+  [],
+  ['𒕐'],
+  ['𒕑'],
+  ['𒕒'],
+  ['𒕓'],
+  ['𒕔'],
+  ['𒕕'],
+  ['𒕖'],
+  ['𒕗'],
+  ['𒕘'],
+]
+
 # Measures of area.
 
 IKU_FRACTIONS = {
@@ -134,7 +224,15 @@ IKU_FRACTIONS = {
   "1/8": ['𒑟'],
 }
 
+CURVED_IKU_FRACTIONS = {
+  "1/2": ['𒕙', '𒖋'],
+  "1/4": ['𒖉', '𒖊'],
+  "1/8": ['𒖇', '𒖈'],
+}
+
 IKU_NUMERALS = AŠ_NUMERALS[:6]
+
+CURVED_IKU_NUMERALS = CURVED_AŠ_NUMERALS[:6]
 
 ÈŠE_NUMERALS = [
   [],
@@ -142,7 +240,15 @@ IKU_NUMERALS = AŠ_NUMERALS[:6]
   ['𒑙'],
 ]
 
+CURVED_ÈŠE_NUMERALS = [
+  [],
+  ['𒖌'],
+  ['𒖍'],
+]
+
 BÙR_NUMERALS = U_NUMERALS
+
+CURVED_BÙR_NUMERALS = CURVED_U_NUMERALS
 
 BURʾU_NUMERALS = [
   [],
@@ -151,6 +257,15 @@ BURʾU_NUMERALS = [
   ['𒐶', '𒐷'],
   ['𒐸'],
   ['𒐹'],
+]
+
+CURVED_BURʾU_NUMERALS = [
+  [],
+  ['𒖎'],
+  ['𒖏'],
+  ['𒖐'],
+  ['𒖑'],
+  ['𒖒'],
 ]
 
 # Measures of capacity.
@@ -162,6 +277,13 @@ BARIG_NUMERALS = [
   ['𒑗', '𒑤𒑣'],
   ['𒐉'],
 ]
+
+# With the 𒄥𒊕𒅅, the highest we would expect is the 3(barig@c), but
+# 4(barig@c) is somewhat common.  There are transliterations with 7(barig@c),
+# but those  are the Ebla texts mentioned by Gori where (diš@c) seems like a
+# better transliteration.  Nevertheless, we just let barig@c be a synonym of
+# diš@c, so users can type what they might want.
+CURVED_BARIG_NUMERALS = CURVED_DIŠ_NUMERALS
 
 GUR_FRACTIONS = {
   "1/4": ['𒑣'],
@@ -176,6 +298,15 @@ BÁN_NUMERALS = [
   ['𒑑'],
   ['𒑒', '𒑓'],
   ['𒑔', '𒑕'],
+]
+
+CURVED_BÁN_NUMERALS = [
+  [],
+  ['𒖓'],
+  ['𒖔'],
+  ['𒖕'],
+  ['𒖖'],
+  ['𒖗'],
 ]
 
 TENÛ_NUMERALS = [
@@ -233,7 +364,14 @@ for name, sequence in dict(globals()).items():
       for variant in variants:
         value = numeric_value(variant)
         if value is not None and value != Fraction(sequence_value):
+          # 1(aš@t) unified with 1/2(iku).
           if variant == "𒀹" and value == 1 and sequence_value == "1/2" and name == "IKU_FRACTIONS":
+            continue
+          # 1(ban₂@c) unified with 1/2(aš@c).
+          if variant == chr(0x12593) and value == 1 and sequence_value == "1/2" and name == "CURVED_BASIC_FRACTIONS":
+            continue
+          # 1(diš@c) unified with 1/2(iku@c).
+          if variant == chr(0x12559) and value == 1 and sequence_value == "1/2" and name == "CURVED_IKU_FRACTIONS":
             continue
           raise ValueError(
               '%s has numeric value %s but is at %s in %s' % (
@@ -279,6 +417,8 @@ def add_sexagesimal_compositions(unit, units_sequence, tens_sequence):
         variant += 1
 
 add_simple_compositions('', BASIC_FRACTIONS),
+add_simple_compositions('ašš', CURVED_BASIC_FRACTIONS),
+add_simple_compositions('dišš', CURVED_BASIC_FRACTIONS),
 
 # These form beginning of the Sumerian counting number system, as well as the
 # digits of the sexagesimal positional number system.
@@ -292,6 +432,9 @@ add_sexagesimal_compositions(60 ** 3, ŠARGAL_NUMERALS, ŠARʾU_NUMERALS)
 add_simple_compositions('ban2', BÁN_NUMERALS)
 add_simple_compositions('barig', BARIG_NUMERALS)
 add_simple_compositions('gur', GUR_FRACTIONS)
+
+add_simple_compositions('ban2š', CURVED_BÁN_NUMERALS)
+add_simple_compositions('barigš', CURVED_BARIG_NUMERALS)
 
 # Ur III dates, various ED III metrological systems
 add_simple_compositions('aštenu', TENÛ_NUMERALS)
@@ -309,19 +452,35 @@ add_sexagesimal_compositions('šar2', ŠÁR_NUMERALS, ŠARʾU_NUMERALS)
 add_sexagesimal_compositions('šargal', ŠARGAL_NUMERALS, ŠARʾU_NUMERALS)
 add_simple_compositions('šarkid', ŠARKID_NUMERALS)
 
+add_simple_compositions('ikuš', CURVED_IKU_FRACTIONS)
+add_simple_compositions('ikuš', CURVED_IKU_NUMERALS)
+add_simple_compositions('eše3š', CURVED_ÈŠE_NUMERALS)
+add_sexagesimal_compositions('bur3š', CURVED_BÙR_NUMERALS, CURVED_BURʾU_NUMERALS)
+add_simple_compositions('šar2š', CURVED_ŠÁR_NUMERALS)
+
 # Referring to Neo-Sumerian / Old Babylonian sexagesimal positions by name.
 add_sexagesimal_compositions('geš2', GÉŠ_NUMERALS, GEŠʾU_NUMERALS)
 add_sexagesimal_compositions('ŋeš2', GÉŠ_NUMERALS, GEŠʾU_NUMERALS)
 add_sexagesimal_compositions('šar2', ŠÁR_NUMERALS, ŠARʾU_NUMERALS)
 add_sexagesimal_compositions('šargal', ŠARGAL_NUMERALS, ŠARʾU_NUMERALS)
 
+add_sexagesimal_compositions('geš2š', CURVED_GÉŠ_NUMERALS, CURVED_GEŠʾU_NUMERALS)
+add_sexagesimal_compositions('ŋeš2š', CURVED_GÉŠ_NUMERALS, CURVED_GEŠʾU_NUMERALS)
+add_sexagesimal_compositions('šar2š', CURVED_ŠÁR_NUMERALS, CURVED_ŠARʾU_NUMERALS)
+
+
 # Referring to signs by by name (except DIŠ since it is our default).
 add_simple_compositions('aš', AŠ_NUMERALS)
+add_simple_compositions('ašš', CURVED_AŠ_NUMERALS)
 add_simple_compositions('u', U_NUMERALS)
+add_simple_compositions('uš', CURVED_U_NUMERALS)
 add_simple_compositions('burʾu', BURʾU_NUMERALS)
 add_simple_compositions('gešʾu', GEŠʾU_NUMERALS)
+add_simple_compositions('gešʾuš', CURVED_GEŠʾU_NUMERALS)
 add_simple_compositions('ŋešʾu', GEŠʾU_NUMERALS)
+add_simple_compositions('ŋešʾuš', CURVED_GEŠʾU_NUMERALS)
 add_simple_compositions('šarʾu', ŠARʾU_NUMERALS)
+add_simple_compositions('šarʾuš', CURVED_ŠARʾU_NUMERALS)
 add_simple_compositions('šarʾugal', ŠARʾUGAL_NUMERALS)
 
 compositions_by_sign = {}
