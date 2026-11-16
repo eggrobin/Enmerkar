@@ -268,7 +268,7 @@ std::wstring PrettyListHint(std::wstring_view composition_input,
 }
 
 std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
-                                     int entered_size) {
+                                       int entered_size) {
   if (composition_input.front() == 'x') {
     return PrettyListHint(composition_input.substr(1), entered_size - 1);
   }
