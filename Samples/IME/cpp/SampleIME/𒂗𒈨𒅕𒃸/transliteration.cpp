@@ -7,6 +7,8 @@
 #include <set>
 #include <vector>
 
+using namespace std::literals;
+
 namespace 𒂗𒈨𒅕𒃸 {
 
 constexpr wchar_t ʾaleph = L'ʾ';
@@ -279,12 +281,19 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
     return IsDigit(c) || Alphabet().contains(c) || c == '/' || c == ':' ||
            c == L'⫶' || c == 'f' || c == 'x' || c == '+' || c == '-';
   };
+  bool const is_numeric = IsDigit(composition_input[0]);
+  int numeric_unit_begin = composition_input.size();
+  std::optional<int> š_for_curved;
   bool subscript_has_been_entered = true;
   int vowel_count = 0;
   int homophone_index = 0;
   for (int i = 0; i < composition_input.size(); ++i) {
     if (!is_reading_character(composition_input[i])) {
       break;
+    }
+    if (is_numeric && numeric_unit_begin == composition_input.size() &&
+        !IsDigit(composition_input[i])) {
+      numeric_unit_begin = i;
     }
     if (vowel_count == 0 && !Alphabet().contains(composition_input[i])) {
       // Skip leading digits and get to the unit, if any.
@@ -301,6 +310,32 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
     if (IsDigit(composition_input[i])) {
       homophone_index *= 10;
       homophone_index += composition_input[i] - '0';
+    }
+  }
+  if (is_numeric) {
+    auto const numeric_unit = composition_input.substr(numeric_unit_begin);
+    // TODO(egg): This is stupid, I should keep an @c in the dictionary and
+    // rewrite the dictionary search code to deal with that.
+    for (auto const unit : std::array{
+             L"ašš"sv,
+             L"uš"sv,
+             L"geš2š"sv,
+             L"ŋeš2š"sv,
+             L"gešʾuš"sv,
+             L"ŋešʾuš"sv,
+             L"šar2š"sv,
+             L"šarʾuš"sv,
+             L"ikuš"sv,
+             L"eše3š"sv,
+             L"bur3š"
+             L"burʾuš"sv,
+             L"ban2š"sv,
+             L"barigš"sv,
+             L"dišš"sv,
+         }) {
+      if (numeric_unit.starts_with(unit)) {
+        š_for_curved = numeric_unit_begin + unit.size() - 1;
+      }
     }
   }
   std::wstring_view accent;
@@ -321,8 +356,12 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
     }
 
     std::wstring token_hint;
-    if (composition_input[i] == 'v') {
+    if (i == š_for_curved) {
+      token_hint += L"‸curved ";
+    } else if (composition_input[i] == 'v') {
       token_hint += L"‸variant ";
+    } else if (is_numeric && i == composition_input.length() - 1 && composition_input[i] == 't') {
+      token_hint += L"‸tenû ";
     } else {
       token_hint += L'‸';
       if (IsDigit(composition_input[i]) || composition_input[i] == L'x') {

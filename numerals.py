@@ -437,11 +437,11 @@ add_simple_compositions('ban2š', CURVED_BÁN_NUMERALS)
 add_simple_compositions('barigš', CURVED_BARIG_NUMERALS)
 
 # Ur III dates, various ED III metrological systems
-add_simple_compositions('aštenu', TENÛ_NUMERALS)
-add_simple_compositions('dištenu', TENÛ_NUMERALS)
+add_simple_compositions('ašt', TENÛ_NUMERALS)
+add_simple_compositions('dišt', TENÛ_NUMERALS)
 
 # Regnal years of rulers of 𒉢𒁓𒆷𒆠 up to and including 𒌷𒅗𒄀𒈾.
-add_simple_compositions('ašdištenu', AŠ_TIMES_DIŠ_TENÛ_NUMERALS)
+add_simple_compositions('ašdišt', AŠ_TIMES_DIŠ_TENÛ_NUMERALS)
 
 # Area system.
 add_simple_compositions('iku', IKU_FRACTIONS)
@@ -475,6 +475,7 @@ add_simple_compositions('ašš', CURVED_AŠ_NUMERALS)
 add_simple_compositions('u', U_NUMERALS)
 add_simple_compositions('uš', CURVED_U_NUMERALS)
 add_simple_compositions('burʾu', BURʾU_NUMERALS)
+add_simple_compositions('burʾuš', CURVED_BURʾU_NUMERALS)
 add_simple_compositions('gešʾu', GEŠʾU_NUMERALS)
 add_simple_compositions('gešʾuš', CURVED_GEŠʾU_NUMERALS)
 add_simple_compositions('ŋešʾu', GEŠʾU_NUMERALS)
