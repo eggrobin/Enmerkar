@@ -6,11 +6,13 @@
 // Copyright (c) Microsoft Corporation. All rights reserved
 
 #include <algorithm>
+#include <span>
 
 #include "Private.h"
 #include "Globals.h"
 #include "BaseWindow.h"
 #include "CandidateWindow.h"
+#include "usp10.h"
 
 #include "𒂗𒈨𒅕𒃸/transliteration.h"
 
@@ -246,7 +248,7 @@ LRESULT CALLBACK CCandidateWindow::_WindowProcCallback(_In_ HWND wndHandle, UINT
             dcHandle = GetDC(wndHandle);
             if (dcHandle)
             {
-                HFONT hFontOld = (HFONT)SelectObject(dcHandle, Global::CuneiformFont);
+                HFONT hFontOld = (HFONT)SelectObject(dcHandle, (*Global::CuneiformFonts)[0]);
                 GetTextMetrics(dcHandle, &_TextMetric);
                 TEXTMETRIC latin_text_metric;
                 SelectObject(dcHandle, Global::LatinFont);
@@ -432,7 +434,7 @@ void CCandidateWindow::_OnPaint(_In_ HDC dcHandle, _In_ PAINTSTRUCT *pPaintStruc
 {
     SetBkMode(dcHandle, TRANSPARENT);
 
-    HFONT hFontOld = (HFONT)SelectObject(dcHandle, Global::CuneiformFont);
+    HFONT hFontOld = (HFONT)SelectObject(dcHandle, (*Global::CuneiformFonts)[0]);
 
     FillRect(dcHandle, &pPaintStruct->rcPaint, _brshBkColor);
 
@@ -658,8 +660,51 @@ void CCandidateWindow::_DrawList(_In_ HDC dcHandle, _In_ UINT iIndex, _In_ RECT 
             SetBkColor(dcHandle, CANDWND_SELECTED_BK_COLOR);
         }
 
+        std::wstring xsux_status;
+
         {
-          HFONT const old_font = (HFONT)SelectObject(dcHandle, Global::CuneiformFont);
+          HFONT const old_font = (HFONT)SelectObject(dcHandle, (*Global::CuneiformFonts)[0]);
+          for (HFONT const font : *Global::CuneiformFonts) {
+            SelectObject(dcHandle, font);
+            SCRIPT_CACHE script_cache = nullptr;
+            std::vector<WORD> glyphs(sign.size(), 0);
+            /*
+            auto const result = ScriptGetCMap(dcHandle,
+                &script_cache, sign.data(), sign.size(), 0, glyphs.data());*/
+            SCRIPT_ITEM si[3];
+            int ci;
+            std::vector<WORD> clusters(sign.size(), 0);
+            std::vector<SCRIPT_VISATTR> visual_attributes(sign.size(), {});
+            ScriptItemize(sign.data(), sign.size(), 2, nullptr, nullptr, si, &ci);
+            int glyph_count;
+            auto const result = ScriptShape(dcHandle, &script_cache, sign.data(), sign.size(), glyphs.size(), &si[0].a, glyphs.data(), clusters.data(), visual_attributes.data(), &glyph_count);
+			switch (result) {
+            case E_HANDLE:
+                xsux_status = L"E_HANDLE;";
+                break;
+            case USP_E_SCRIPT_NOT_IN_FONT:
+                xsux_status = L"USP_E_SCRIPT_NOT_IN_FONT;";
+                break;
+            case E_PENDING:
+                xsux_status = L"E_PENDING;";
+                break;
+            case E_OUTOFMEMORY:
+                xsux_status = L"E_OUTOFMEMORY;";
+                break;
+			case S_FALSE:
+				xsux_status = L"S_FALSE;";
+				break;
+			case S_OK:
+				xsux_status = L"S_OK;";
+				break;
+			default:
+				xsux_status = std::to_wstring(result);
+				break;
+			}
+            for (auto const gid : std::span(glyphs.begin(), glyphs.begin() + glyph_count)) {
+                xsux_status += std::to_wstring(gid) + L";";
+            }
+          }
           ExtTextOut(dcHandle, PageCountPosition * cxLine, pageCount * cyLine + cyOffset, ETO_OPAQUE, &rc, sign.data(), sign.size(), NULL);
           SelectObject(dcHandle, old_font);
         }
@@ -680,7 +725,7 @@ void CCandidateWindow::_DrawList(_In_ HDC dcHandle, _In_ UINT iIndex, _In_ RECT 
         }
         {
           HFONT const old_font = (HFONT)SelectObject(dcHandle, Global::LatinFont);
-          std::wstring const hint = 𒂗𒈨𒅕𒃸::PrettyTransliterationHint(composition, composition.size() - tail.size()) + Global::trace;
+          std::wstring const hint = (xsux_status) + 𒂗𒈨𒅕𒃸::PrettyTransliterationHint(composition, composition.size() - tail.size()) + Global::trace;
           ExtTextOut(dcHandle, StringPosition * cxLine, pageCount * cyLine + cyOffset, ETO_OPAQUE, &rc, hint.data(), hint.size(), NULL);
           SelectObject(dcHandle, old_font);
         }

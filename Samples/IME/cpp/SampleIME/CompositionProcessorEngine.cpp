@@ -1529,20 +1529,31 @@ void CCompositionProcessorEngine::SetInitialCandidateListRange()
 
 void CCompositionProcessorEngine::SetDefaultCandidateTextFont()
 {
-    // Candidate Text Font
-  for(auto const [font_handle, font] : std::array<std::pair<HFONT&, 𒂗𒈨𒅕𒃸::Font>, 2>{{
-          {Global::CuneiformFont, 𒂗𒈨𒅕𒃸::GetUserCuneiformFont()},
-          {Global::LatinFont, 𒂗𒈨𒅕𒃸::GetUserLatinFont()}}}) {
-    if (font_handle == nullptr)
+  // Candidate Text Font
+  if (Global::LatinFont == nullptr) {
+    auto const font = 𒂗𒈨𒅕𒃸::GetUserLatinFont();
+    Global::LatinFont = CreateFont(-MulDiv(font.size_in_points, GetDeviceCaps(GetDC(NULL), LOGPIXELSY), 72), 0, 0, 0, FW_MEDIUM, 0, 0, 0, 0, 0, 0, 0, 0, font.name.c_str());
+    if (!Global::LatinFont)
     {
-        font_handle = CreateFont(-MulDiv(font.size_in_points, GetDeviceCaps(GetDC(NULL), LOGPIXELSY), 72), 0, 0, 0, FW_MEDIUM, 0, 0, 0, 0, 0, 0, 0, 0, font.name.c_str());
-        if (!font_handle)
-        {
-			LOGFONT lf;
-			SystemParametersInfo(SPI_GETICONTITLELOGFONT, sizeof(LOGFONT), &lf, 0);
-            // Fall back to the default GUI font on failure.
-            font_handle = CreateFont(-MulDiv(10, GetDeviceCaps(GetDC(NULL), LOGPIXELSY), 72), 0, 0, 0, FW_MEDIUM, 0, 0, 0, 0, 0, 0, 0, 0, lf.lfFaceName);
-        }
+      LOGFONT lf;
+      SystemParametersInfo(SPI_GETICONTITLELOGFONT, sizeof(LOGFONT), &lf, 0);
+      // Fall back to the default GUI font on failure.
+      Global::LatinFont = CreateFont(-MulDiv(10, GetDeviceCaps(GetDC(NULL), LOGPIXELSY), 72), 0, 0, 0, FW_MEDIUM, 0, 0, 0, 0, 0, 0, 0, 0, lf.lfFaceName);
+    }
+  }
+  if (Global::CuneiformFonts == nullptr) {
+    Global::CuneiformFonts = new std::vector<HFONT>;
+    auto const fonts = 𒂗𒈨𒅕𒃸::GetUserCuneiformFonts();
+    auto& cuneiform_fonts = *Global::CuneiformFonts;
+    for (int i = 0; i < fonts.size(); ++i) {
+      cuneiform_fonts.push_back(CreateFont(
+        -MulDiv(fonts[i].size_in_points, GetDeviceCaps(GetDC(NULL), LOGPIXELSY), 72), 0, 0, 0, FW_MEDIUM, 0, 0, 0, 0, 0, 0, 0, 0, fonts[i].name.c_str()));
+      if (cuneiform_fonts[i] == nullptr) {
+        LOGFONT lf;
+        SystemParametersInfo(SPI_GETICONTITLELOGFONT, sizeof(LOGFONT), &lf, 0);
+        // Fall back to the default GUI font on failure.
+        cuneiform_fonts[i] = CreateFont(-MulDiv(10, GetDeviceCaps(GetDC(NULL), LOGPIXELSY), 72), 0, 0, 0, FW_MEDIUM, 0, 0, 0, 0, 0, 0, 0, 0, lf.lfFaceName);
+      }
     }
   }
 }

@@ -312,8 +312,8 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
       homophone_index += composition_input[i] - '0';
     }
   }
+  auto const numeric_unit = composition_input.substr(numeric_unit_begin);
   if (is_numeric) {
-    auto const numeric_unit = composition_input.substr(numeric_unit_begin);
     // TODO(egg): This is stupid, I should keep an @c in the dictionary and
     // rewrite the dictionary search code to deal with that.
     for (auto const unit : std::array{
@@ -350,6 +350,9 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
   bool in_parenthetical = false;
   bool after_letters = false;
   for (int i = 0; i < composition_input.size(); ++i) {
+    if (numeric_unit == L"ašdišt" && i == numeric_unit_begin + 2) {
+      result += L"×";
+    }
     if (!is_reading_character(composition_input[i])) {
       result += L" (";
       in_parenthetical = true;
@@ -357,10 +360,12 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
 
     std::wstring token_hint;
     if (i == š_for_curved) {
+      result += L' ';
       token_hint += L"‸curved ";
     } else if (composition_input[i] == 'v') {
       token_hint += L"‸variant ";
     } else if (is_numeric && i == composition_input.length() - 1 && composition_input[i] == 't') {
+      result += L' ';
       token_hint += L"‸tenû ";
     } else {
       token_hint += L'‸';

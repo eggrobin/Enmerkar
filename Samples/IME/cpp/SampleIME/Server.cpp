@@ -189,7 +189,10 @@ void FreeGlobalObjects(void)
         }
     }
 
-    DeleteObject(Global::CuneiformFont);
+    for (auto const& font : *Global::CuneiformFonts) {
+      DeleteObject(font);
+    }
+    delete Global::CuneiformFonts;
     DeleteObject(Global::LatinFont);
 }
 
