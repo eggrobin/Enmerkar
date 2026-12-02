@@ -6,7 +6,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved
 
 #include <algorithm>
-#include <span>
+#include <ranges>
 
 #include "Private.h"
 #include "Globals.h"
@@ -675,35 +675,12 @@ void CCandidateWindow::_DrawList(_In_ HDC dcHandle, _In_ UINT iIndex, _In_ RECT 
             int ci;
             std::vector<WORD> clusters(sign.size(), 0);
             std::vector<SCRIPT_VISATTR> visual_attributes(sign.size(), {});
-            ScriptItemize(sign.data(), sign.size(), 2, nullptr, nullptr, si, &ci);
             int glyph_count;
-            auto const result = ScriptShape(dcHandle, &script_cache, sign.data(), sign.size(), glyphs.size(), &si[0].a, glyphs.data(), clusters.data(), visual_attributes.data(), &glyph_count);
-			switch (result) {
-            case E_HANDLE:
-                xsux_status = L"E_HANDLE;";
-                break;
-            case USP_E_SCRIPT_NOT_IN_FONT:
-                xsux_status = L"USP_E_SCRIPT_NOT_IN_FONT;";
-                break;
-            case E_PENDING:
-                xsux_status = L"E_PENDING;";
-                break;
-            case E_OUTOFMEMORY:
-                xsux_status = L"E_OUTOFMEMORY;";
-                break;
-			case S_FALSE:
-				xsux_status = L"S_FALSE;";
-				break;
-			case S_OK:
-				xsux_status = L"S_OK;";
-				break;
-			default:
-				xsux_status = std::to_wstring(result);
+			if (ScriptItemize(sign.data(), sign.size(), 2, nullptr, nullptr, si, &ci) == S_OK &&
+				ScriptShape(dcHandle, &script_cache, sign.data(), sign.size(), glyphs.size(), &si[0].a, glyphs.data(), clusters.data(), visual_attributes.data(), &glyph_count) == S_OK &&
+				!std::ranges::contains(glyphs | std::ranges::views::take(glyph_count), 0)) {
 				break;
 			}
-            for (auto const gid : std::span(glyphs.begin(), glyphs.begin() + glyph_count)) {
-                xsux_status += std::to_wstring(gid) + L";";
-            }
           }
           ExtTextOut(dcHandle, PageCountPosition * cxLine, pageCount * cyLine + cyOffset, ETO_OPAQUE, &rc, sign.data(), sign.size(), NULL);
           SelectObject(dcHandle, old_font);
