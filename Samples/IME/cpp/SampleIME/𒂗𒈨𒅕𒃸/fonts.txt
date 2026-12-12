@@ -1,2 +1,3 @@
-﻿Xsux:Noto Sans Cuneiform:10
+﻿Xsux:Noto Sans Cuneiform egg:10
+Xsux:Archaic Cuneiform Numerals:10
 Latn:Segoe UI:10

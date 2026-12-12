@@ -292,7 +292,7 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
       break;
     }
     if (is_numeric && numeric_unit_begin == composition_input.size() &&
-        !IsDigit(composition_input[i])) {
+        !IsDigit(composition_input[i]) && composition_input[i] != L'/') {
       numeric_unit_begin = i;
     }
     if (vowel_count == 0 && !Alphabet().contains(composition_input[i])) {

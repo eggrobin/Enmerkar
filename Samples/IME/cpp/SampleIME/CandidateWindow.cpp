@@ -676,11 +676,11 @@ void CCandidateWindow::_DrawList(_In_ HDC dcHandle, _In_ UINT iIndex, _In_ RECT 
             std::vector<WORD> clusters(sign.size(), 0);
             std::vector<SCRIPT_VISATTR> visual_attributes(sign.size(), {});
             int glyph_count;
-			if (ScriptItemize(sign.data(), sign.size(), 2, nullptr, nullptr, si, &ci) == S_OK &&
-				ScriptShape(dcHandle, &script_cache, sign.data(), sign.size(), glyphs.size(), &si[0].a, glyphs.data(), clusters.data(), visual_attributes.data(), &glyph_count) == S_OK &&
-				!std::ranges::contains(glyphs | std::ranges::views::take(glyph_count), 0)) {
-				break;
-			}
+            if (ScriptItemize(sign.data(), sign.size(), 2, nullptr, nullptr, si, &ci) == S_OK &&
+              ScriptShape(dcHandle, &script_cache, sign.data(), sign.size(), glyphs.size(), &si[0].a, glyphs.data(), clusters.data(), visual_attributes.data(), &glyph_count) == S_OK &&
+              !std::ranges::contains(glyphs | std::ranges::views::take(glyph_count), 0)) {
+              break;
+            }
           }
           ExtTextOut(dcHandle, PageCountPosition * cxLine, pageCount * cyLine + cyOffset, ETO_OPAQUE, &rc, sign.data(), sign.size(), NULL);
           SelectObject(dcHandle, old_font);
