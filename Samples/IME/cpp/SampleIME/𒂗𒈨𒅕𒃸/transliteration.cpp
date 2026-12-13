@@ -327,7 +327,7 @@ std::wstring PrettyTransliterationHint(std::wstring_view composition_input,
              L"šarʾuš"sv,
              L"ikuš"sv,
              L"eše3š"sv,
-             L"bur3š"
+             L"bur3š"sv,
              L"burʾuš"sv,
              L"ban2š"sv,
              L"barigš"sv,

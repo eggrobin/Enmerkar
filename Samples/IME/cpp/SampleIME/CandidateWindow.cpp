@@ -250,11 +250,18 @@ LRESULT CALLBACK CCandidateWindow::_WindowProcCallback(_In_ HWND wndHandle, UINT
             {
                 HFONT hFontOld = (HFONT)SelectObject(dcHandle, (*Global::CuneiformFonts)[0]);
                 GetTextMetrics(dcHandle, &_TextMetric);
+                for (HFONT const font : *Global::CuneiformFonts) {
+                  TEXTMETRIC xsux_text_metric;
+                  SelectObject(dcHandle, font);
+                  GetTextMetrics(dcHandle, &xsux_text_metric);
+                  _TextMetric.tmHeight =
+                      max(_TextMetric.tmHeight, xsux_text_metric.tmHeight);
+                }
                 TEXTMETRIC latin_text_metric;
                 SelectObject(dcHandle, Global::LatinFont);
                 GetTextMetrics(dcHandle, &latin_text_metric);
                 _TextMetric.tmHeight =
-                    max(_TextMetric.tmHeight, latin_text_metric.tmHeight);
+                  max(_TextMetric.tmHeight, latin_text_metric.tmHeight);
                 _cyRow = _TextMetric.tmHeight;
 
                 _cxTitle = _TextMetric.tmMaxCharWidth +
