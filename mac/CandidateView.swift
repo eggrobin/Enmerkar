@@ -13,11 +13,23 @@ struct CandidateView: View {
         let textColor = selected
         ? Color.white
         : Color.black;
-
+        
+        let fonts =
+        [CTFontCreateWithName("NotoSansCuneiform-egg" as CFString, 10.0, nil),
+         CTFontCreateWithName("ArchaicCuneiformNumerals" as CFString, 10.0, nil)]
+        var candidateFont = fonts[0];
+        for font in fonts {
+            var glyphs = Array(repeating: CGGlyph(), count: candidate.text.utf16.count)
+            if CTFontGetGlyphsForCharacters(font, CFStringGetCharactersPtr(candidate.text as CFString), &glyphs, candidate.text.utf16.count) {
+                candidateFont = font
+                break
+            }
+        }
         return HStack(alignment: .center, spacing: 2) {
             Text(candidate.text)
                 .foregroundColor(textColor)
                 .frame(minWidth: 90, alignment: .leading)
+                .font(Font(candidateFont))
             Text(prettyHint())
                 .foregroundColor(textColor)
                 .frame(minWidth: 0, alignment: .leading)
