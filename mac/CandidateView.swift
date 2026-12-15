@@ -41,20 +41,55 @@ struct CandidateView: View {
         }
         var vowelCount = 0
         let enteredSize = currentComposition.unicodeScalars.count
+        let isNumeric = candidate.composition.starts(with: /[0-9]/)
+        var numericUnitBegin = candidate.composition.unicodeScalars.count
+        var šForCurved : Int? = nil
         var subscriptEntered = true
         var homophoneIndex = 0
         for (offset: i, element: c) in candidate.composition.unicodeScalars.enumerated() {
             if c == "v" {
                 break
             }
+            if isNumeric && numericUnitBegin == candidate.composition.unicodeScalars.count &&
+                !CharacterSet.decimalDigits.contains(c) && c != "/" {
+                numericUnitBegin = i;
+            }
+            if vowelCount == 0 && !alphabet.contains(c) {
+                // Skip leading digits and get to the unit, if any.
+                continue
+            }
+            if CharacterSet.decimalDigits.contains(c) && enteredSize <= i {
+                subscriptEntered = false
+            }
             if vowels.contains(c) {
                 vowelCount += 1
-            } else if CharacterSet.decimalDigits.contains(c) {
-                if enteredSize <= i {
-                    subscriptEntered = false
-                }
+            }
+            if CharacterSet.decimalDigits.contains(c) {
                 homophoneIndex *= 10
                 homophoneIndex += Int(c.properties.numericValue!)
+            }
+        }
+        let numericUnit = String(candidate.composition.unicodeScalars.dropFirst(numericUnitBegin))
+        if isNumeric {
+            for unit in [
+                "ašš",
+                "uš",
+                "geš2š",
+                "ŋeš2š",
+                "gešʾuš",
+                "ŋešʾuš",
+                "šar2š",
+                "šarʾuš",
+                "ikuš",
+                "eše3š",
+                "bur3š",
+                "burʾuš",
+                "ban2š",
+                "barigš",
+                "dišš"] {
+                if numericUnit.starts(with: unit) {
+                    šForCurved = numericUnitBegin + unit.unicodeScalars.count - 1
+                }
             }
         }
         var accent = ""
@@ -69,46 +104,55 @@ struct CandidateView: View {
         var inParenthetical = false
         var afterLetters = false
         for (offset: i, element: c) in candidate.composition.unicodeScalars.enumerated() {
+            if (numericUnit == "ašdišt" && i == numericUnitBegin + 2) {
+                result += "×"
+            }
             if c == "v" {
                 result.append(" (")
                 inParenthetical = true
             }
             var tokenHint = ""
-            if c == "v" {
+            if i == šForCurved {
+                result += " "
+                tokenHint += "‸curved"
+            } else if c == "v" {
                 tokenHint.append("‸variant ")
+            } else if isNumeric && i == candidate.composition.unicodeScalars.count - 1 && candidate.composition.last == "t" {
+                result += " "
+                tokenHint += "‸tenû "
             } else {
                 tokenHint.append("‸")
-            }
-            if CharacterSet.decimalDigits.contains(c) || c == "x" {
-                if !afterLetters || inParenthetical {
-                    tokenHint.append(String(c))
-                } else if accent.isEmpty {
-                    if c == "x" {
-                        tokenHint += "ₓ";
-                    } else {
-                        tokenHint += String(UnicodeScalar(subscriptZero.value + (c.value - zero.value))!)
+                if CharacterSet.decimalDigits.contains(c) || c == "x" {
+                    if !afterLetters || inParenthetical {
+                        tokenHint.append(String(c))
+                    } else if accent.isEmpty {
+                        if c == "x" {
+                            tokenHint += "ₓ";
+                        } else {
+                            tokenHint += String(UnicodeScalar(subscriptZero.value + (c.value - zero.value))!)
+                        }
                     }
-                }
-            } else if c != "v" {
-                if alphabet.contains(c) {
-                    afterLetters = true
-                }
-                if candidate.composition == "m" {
-                  tokenHint += "ᵐ";
-                } else if candidate.composition == "f" {
-                  tokenHint += "ᶠ";
-                } else if candidate.composition == "d" {
-                  tokenHint += "ᵈ";
-                } else if c == "+" {
-                  tokenHint += "⁺";
-                } else if c == "-" {
-                  tokenHint += "⁻";
-                } else {
-                  tokenHint += String(c);
-                }
-                if !inParenthetical && !accent.isEmpty &&
-                    vowels.contains(c) {
-                  tokenHint += accent;
+                } else if c != "v" {
+                    if alphabet.contains(c) {
+                        afterLetters = true
+                    }
+                    if candidate.composition == "m" {
+                        tokenHint += "ᵐ";
+                    } else if candidate.composition == "f" {
+                        tokenHint += "ᶠ";
+                    } else if candidate.composition == "d" {
+                        tokenHint += "ᵈ";
+                    } else if c == "+" {
+                        tokenHint += "⁺";
+                    } else if c == "-" {
+                        tokenHint += "⁻";
+                    } else {
+                        tokenHint += String(c);
+                    }
+                    if !inParenthetical && !accent.isEmpty &&
+                        vowels.contains(c) {
+                        tokenHint += accent;
+                    }
                 }
             }
             if i == enteredSize {

@@ -316,7 +316,6 @@
 				CODE_SIGN_ENTITLEMENTS = mac/Enmerkar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CONFIGURATION_BUILD_DIR = "/Library/Input Methods";
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"mac/Preview Content\"";
 				DEVELOPMENT_TEAM = ZWWLMXTD64;
@@ -326,7 +325,6 @@
 				INFOPLIST_FILE = mac/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "𒂗𒈨𒅕𒃸 Cuneiform IME";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INSTALL_PATH = "/Library/Input Methods";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -338,7 +336,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				SYMROOT = "/Library/Input Methods";
+				SYMROOT = build;
 			};
 			name = Debug;
 		};
@@ -351,7 +349,6 @@
 				CODE_SIGN_ENTITLEMENTS = mac/Enmerkar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CONFIGURATION_BUILD_DIR = "/Library/Input Methods";
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"mac/Preview Content\"";
 				DEVELOPMENT_TEAM = ZWWLMXTD64;
@@ -361,7 +358,6 @@
 				INFOPLIST_FILE = mac/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "𒂗𒈨𒅕𒃸 Cuneiform IME";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INSTALL_PATH = "/Library/Input Methods";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
