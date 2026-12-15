@@ -129,15 +129,19 @@ struct CandidateView: View {
     
     let signLists = [
         ("abzl", "aBZL"),
+        ("asŋ", "ASy"),
         ("bau", "BAU"),
         ("elles", "ELLes"),
+        ("gšsl", "GCSL"),
         ("ḫzl", "HZL"),
         ("kwu", "KWU"),
         ("lak", "LAK"),
         ("mea", "MÉA"),
         ("mzl", "MZL"),
+        ("ptaše", "PTACE"),
         ("reš", "RÉC"),
         ("rsp", "RSP"),
+        ("sŋa", "SyA"),
         ("šl", "ŠL"),
         ("zatu", "ZATU"),
     ]
