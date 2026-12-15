@@ -15,12 +15,13 @@ struct CandidateView: View {
         : Color.black;
         
         let fonts =
-        [CTFontCreateWithName("NotoSansCuneiform-egg" as CFString, 10.0, nil),
-         CTFontCreateWithName("ArchaicCuneiformNumerals" as CFString, 10.0, nil)]
+        [CTFontCreateWithName("NotoSansCuneiform-egg" as CFString, 20, nil),
+         CTFontCreateWithName("ArchaicCuneiformNumerals" as CFString, 20, nil)]
         var candidateFont = fonts[0];
         for font in fonts {
-            var glyphs = Array(repeating: CGGlyph(), count: candidate.text.utf16.count)
-            if CTFontGetGlyphsForCharacters(font, CFStringGetCharactersPtr(candidate.text as CFString), &glyphs, candidate.text.utf16.count) {
+            var utf16 = Array(candidate.text.utf16)
+            var glyphs = Array(repeating: CGGlyph(), count: utf16.count)
+            if CTFontGetGlyphsForCharacters(font, &utf16, &glyphs, utf16.count) {
                 candidateFont = font
                 break
             }
