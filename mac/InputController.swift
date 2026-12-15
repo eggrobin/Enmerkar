@@ -332,7 +332,8 @@ class InputController: IMKInputController {
             case Variant
         }
         var lastCategory: InputCategory?
-        for c in s.unicodeScalars {
+        for (i, c) in s.unicodeScalars.enumerated() {
+            let lookahead = s.unicodeScalars.dropFirst(i).first;
             if alphabet.contains(c) {
                 if lastCategory != InputCategory.ValueAlphabetic {
                     key.secondary.append(WordCollationKey())
@@ -367,6 +368,10 @@ class InputController: IMKInputController {
                 key.secondary.append(WordCollationKey([Int.max]))
                 lastCategory = InputCategory.ValueNumeric
             } else if c == "+" || c == "-" {
+                if lookahead != nil && alphabet.contains(lookahead!) {
+                    // Force ligatures to the end of the candidate list.
+                    key.secondary.insert(WordCollationKey([Int.max]), at: 0)
+                }
                 if lastCategory != InputCategory.ValueNumeric {
                     key.secondary.append(WordCollationKey([-1]))
                     lastCategory = InputCategory.ValueNumeric
