@@ -116,7 +116,9 @@ struct CandidateView: View {
         var result: String = ""
         var inParenthetical = false
         var afterLetters = false
-        for (offset: i, element: c) in candidate.composition.unicodeScalars.enumerated() {
+        let compositionScalars = Array(candidate.composition.unicodeScalars);
+        for i in compositionScalars.indices {
+            let c = compositionScalars[i]
             if (numericUnit == "ašdišt" && i == numericUnitBegin + 2) {
                 result += "×"
             }
@@ -130,7 +132,7 @@ struct CandidateView: View {
                 tokenHint += "‸curved"
             } else if c == "v" {
                 tokenHint.append("‸variant ")
-            } else if isNumeric && i == candidate.composition.unicodeScalars.count - 1 && candidate.composition.last == "t" {
+            } else if isNumeric && i == compositionScalars.count - 1 && compositionScalars.last == "t" {
                 result += " "
                 tokenHint += "‸tenû "
             } else {
@@ -155,7 +157,14 @@ struct CandidateView: View {
                         tokenHint += "ᶠ";
                     } else if candidate.composition == "d" {
                         tokenHint += "ᵈ";
-                    } else if c == "+" {
+                    } else if i == 0 && compositionScalars[0] == "d" &&
+                                compositionScalars.count > 1 &&
+                               !alphabet.contains(compositionScalars[1]) {
+                      tokenHint += "ᵈ";
+                    } else if compositionScalars[i] == "+" &&
+                               ((i == 1 && compositionScalars[0] == "d") ||
+                                compositionScalars.count == i + 1 ||
+                                !alphabet.contains(compositionScalars[i + 1])) {
                         tokenHint += "⁺";
                     } else if c == "-" {
                         tokenHint += "⁻";

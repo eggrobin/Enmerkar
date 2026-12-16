@@ -332,8 +332,10 @@ class InputController: IMKInputController {
             case Variant
         }
         var lastCategory: InputCategory?
-        for (i, c) in s.unicodeScalars.enumerated() {
-            let lookahead = s.unicodeScalars.dropFirst(i).first;
+        let scalars = Array(s.unicodeScalars);
+        for i in scalars.indices {
+            let c = scalars[i];
+            let lookahead = i == scalars.count - 1 ? nil : scalars[i + 1];
             if alphabet.contains(c) {
                 if lastCategory != InputCategory.ValueAlphabetic {
                     key.secondary.append(WordCollationKey())
