@@ -29,7 +29,7 @@ struct CandidateView: View {
         return HStack(alignment: .center, spacing: 2) {
             Text(candidate.text)
                 .foregroundColor(textColor)
-                .frame(minWidth: 90, alignment: .leading)
+                .frame(minWidth: 90, maxHeight: 22, alignment: .leading)
                 .font(Font(candidateFont))
             Text(prettyHint())
                 .foregroundColor(textColor)
