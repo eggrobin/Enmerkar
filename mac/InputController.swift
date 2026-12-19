@@ -241,6 +241,30 @@ class InputController: IMKInputController {
             updateCandidateWindow()
             return true
         }
+        if (flags.contains(.capsLock) || flags.contains(.shift)) &&
+            !(flags.contains(.command) || flags.contains(.control)) &&
+            string.unicodeScalars.count == 1 {
+            let c = string.unicodeScalars.first!
+            let isSubscript = subscripts.contains(c)
+            let isSubscriptable = subscriptables.contains(c)
+            if isSubscript || isSubscriptable {
+                let location = client.selectedRange().location
+                let context = client.attributedSubstring(from: NSRange(location: location - 1, length: 1))
+                let precedingScalar = context?.string.unicodeScalars.last;
+                let subscriptDefault = precedingScalar != nil &&
+                        (transliterationLetters.contains(precedingScalar!) ||
+                         subscripts.contains(precedingScalar!))
+                if !subscriptDefault {
+                    if isSubscript {
+                        client.insertText(String(fromSubscript(c)), replacementRange: client.selectedRange())
+                        return true
+                    } else {
+                        client.insertText(String(toSubscript(c)), replacementRange: client.selectedRange())
+                        return true
+                    }
+                }
+            }
+        }
         if flags.contains(.capsLock) || flags.contains(.shift) ||
             flags.contains(.command) || flags.contains(.control) {
             // TODO(egg): In the shifted or caps-locked case, update emittedSequences.
