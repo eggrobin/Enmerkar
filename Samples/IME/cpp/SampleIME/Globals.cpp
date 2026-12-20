@@ -5,6 +5,7 @@
 //
 // Copyright (c) Microsoft Corporation. All rights reserved
 
+#include <vector>
 #include "Private.h"
 #include "resource.h"
 #include "BaseWindow.h"
@@ -17,7 +18,7 @@ HINSTANCE dllInstanceHandle;
 LONG dllRefCount = -1;
 
 CRITICAL_SECTION CS;
-HFONT CuneiformFont;
+std::vector<HFONT>* CuneiformFonts;
 HFONT LatinFont;
 
 //---------------------------------------------------------------------

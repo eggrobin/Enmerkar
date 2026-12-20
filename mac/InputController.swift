@@ -241,6 +241,30 @@ class InputController: IMKInputController {
             updateCandidateWindow()
             return true
         }
+        if (flags.contains(.capsLock) || flags.contains(.shift)) &&
+            !(flags.contains(.command) || flags.contains(.control)) &&
+            string.unicodeScalars.count == 1 {
+            let c = string.unicodeScalars.first!
+            let isSubscript = subscripts.contains(c)
+            let isSubscriptable = subscriptables.contains(c)
+            if isSubscript || isSubscriptable {
+                let location = client.selectedRange().location
+                let context = client.attributedSubstring(from: NSRange(location: location - 1, length: 1))
+                let precedingScalar = context?.string.unicodeScalars.last;
+                let subscriptDefault = precedingScalar != nil &&
+                        (transliterationLetters.contains(precedingScalar!) ||
+                         subscripts.contains(precedingScalar!))
+                if !subscriptDefault {
+                    if isSubscript {
+                        client.insertText(String(fromSubscript(c)), replacementRange: client.selectedRange())
+                        return true
+                    } else {
+                        client.insertText(String(toSubscript(c)), replacementRange: client.selectedRange())
+                        return true
+                    }
+                }
+            }
+        }
         if flags.contains(.capsLock) || flags.contains(.shift) ||
             flags.contains(.command) || flags.contains(.control) {
             // TODO(egg): In the shifted or caps-locked case, update emittedSequences.
@@ -332,7 +356,10 @@ class InputController: IMKInputController {
             case Variant
         }
         var lastCategory: InputCategory?
-        for c in s.unicodeScalars {
+        let scalars = Array(s.unicodeScalars);
+        for i in scalars.indices {
+            let c = scalars[i];
+            let lookahead = i == scalars.count - 1 ? nil : scalars[i + 1];
             if alphabet.contains(c) {
                 if lastCategory != InputCategory.ValueAlphabetic {
                     key.secondary.append(WordCollationKey())
@@ -367,6 +394,10 @@ class InputController: IMKInputController {
                 key.secondary.append(WordCollationKey([Int.max]))
                 lastCategory = InputCategory.ValueNumeric
             } else if c == "+" || c == "-" {
+                if lookahead != nil && alphabet.contains(lookahead!) {
+                    // Force ligatures to the end of the candidate list.
+                    key.secondary.insert(WordCollationKey([Int.max]), at: 0)
+                }
                 if lastCategory != InputCategory.ValueNumeric {
                     key.secondary.append(WordCollationKey([-1]))
                     lastCategory = InputCategory.ValueNumeric

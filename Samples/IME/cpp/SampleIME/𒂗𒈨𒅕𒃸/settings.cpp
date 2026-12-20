@@ -114,7 +114,8 @@ Font GetUserLatinFont() {
   return {.name = L"Segoe UI", .size_in_points = 10};
 }
 
-Font GetUserCuneiformFont() {
+std::vector<Font> GetUserCuneiformFonts() {
+  std::vector<Font> result;
   UnicodeFile file = OpenUserFontsFile();
   for (std::wstring line; file.good(); line.clear()) {
     for (wchar_t c = file.get(); file.good(); c = file.get()) {
@@ -126,15 +127,19 @@ Font GetUserCuneiformFont() {
     if (line.starts_with(L"Xsux:")) {
       std::wstring spec = line.substr(5);
       auto colon = spec.find(L':');
-      return {
+      result.push_back({
           .name = spec.substr(0, colon),
           .size_in_points = colon == std::wstring::npos
                                 ? 10
                                 : std::stoi(spec.substr(colon + 1)),
-      };
+      });
     }
   }
-  return {.name = L"Segoe UI Historic", .size_in_points = 10};
+  if (result.empty()) {
+    return {{.name = L"Segoe UI Historic", .size_in_points = 10}};
+  } else {
+    return result;
+  }
 }
 
 std::array<wchar_t, 48> GetLayoutConfiguration() {

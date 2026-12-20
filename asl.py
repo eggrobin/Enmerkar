@@ -8,7 +8,6 @@ import sys
 import textwrap
 from typing import DefaultDict, Optional, Literal, Tuple, TypeVar
 import subprocess
-import unicodedata
 
 class Tag:
   tag: str

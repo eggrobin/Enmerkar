@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include "private.h"
 #include "define.h"
 #include "SampleIMEBaseStructure.h"
@@ -108,7 +110,7 @@ BOOL RegisterWindowClass();
 extern LONG dllRefCount;
 
 extern CRITICAL_SECTION CS;
-extern HFONT CuneiformFont;
+extern std::vector<HFONT>* CuneiformFonts;
 extern HFONT LatinFont;
 
 extern const CLSID SampleIMECLSID;

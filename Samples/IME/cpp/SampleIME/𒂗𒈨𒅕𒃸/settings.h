@@ -4,6 +4,7 @@
 
 #include <array>
 #include <string>
+#include <vector>
 
 #include <fstream>
 
@@ -27,7 +28,7 @@ struct Font {
 };
 
 Font GetUserLatinFont();
-Font GetUserCuneiformFont();
+std::vector<Font> GetUserCuneiformFonts();
 
 inline void log(std::wstring_view file, int line, std::wstring const& s) {
   std::wofstream(R"(C:\Users\robin\Desktop\Enmerkar.log)",
