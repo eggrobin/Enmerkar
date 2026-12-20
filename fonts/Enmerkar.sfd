@@ -1,28 +1,27 @@
 SplineFontDB: 3.2
-FontName: NotoSansCuneiform-egg
-FullName: Noto Sans Cuneiform Regular egg
-FamilyName: Noto Sans Cuneiform egg
-Weight: Book
-Copyright: Copyright 2017 Google Inc. All Rights Reserved.
-Version: 2.000
+FontName: Enmerkar
+FullName: Enmerkar Regular
+FamilyName: Enmerkar
+Weight: Regular
+Copyright: Copyright 2017 Google Inc. All Rights Reserved.\nCopyright 2024-2026 Robin Leroy.
+Version: 1.00000
 ItalicAngle: 0
 UnderlinePosition: -125
 UnderlineWidth: 50
 Ascent: 800
 Descent: 200
 InvalidEm: 0
-sfntRevision: 0x00020000
 LayerCount: 2
 Layer: 0 1 "Back" 1
 Layer: 1 1 "Fore" 0
-XUID: [1021 496 454880503 11037]
+XUID: [1021 496 454880503 21490]
 StyleMap: 0x0040
 FSType: 0
 OS2Version: 4
 OS2_WeightWidthSlopeOnly: 1
 OS2_UseTypoMetrics: 1
 CreationTime: 1491415650
-ModificationTime: 1797771970
+ModificationTime: 1797773368
 PfmFamily: 17
 TTFWeight: 400
 TTFWidth: 5
@@ -54,7 +53,7 @@ OS2StrikeYSize: 50
 OS2StrikeYPos: 322
 OS2CapHeight: 714
 OS2XHeight: 536
-OS2Vendor: 'GOOG'
+OS2Vendor: 'PfEd'
 OS2CodePages: 00000001.00000000
 OS2UnicodeRanges: 00000003.02000000.00000000.00004000
 Lookup: 1 0 0 "ss01" { "ss01-1"  } ['ss01' ('DFLT' <'dflt' > 'xsux' <'dflt' > ) ]
@@ -80,7 +79,7 @@ ShortTable: maxp 16
   2
   1
 EndShort
-LangName: 1033 "" "" "" "FontForge 2.0 : Noto Sans Cuneiform Regular egg : 28-7-2024" "" "Version 2.000" "" "Noto is a trademark of Google Inc." "Monotype Imaging Inc." "Monotype Design Team" "Designed by Monotype design team." "http://www.google.com/get/noto/" "http://www.monotype.com/studio" "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an +ACIA-AS IS+ACIA BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software." "http://scripts.sil.org/OFL"
+LangName: 1033 "" "" "" "" "" "" "" "" "" "" "" "" "" "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an +ACIA-AS IS+ACIA BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software." "http://scripts.sil.org/OFL"
 GaspTable: 1 65535 2 0
 Encoding: Custom
 UnicodeInterp: none
