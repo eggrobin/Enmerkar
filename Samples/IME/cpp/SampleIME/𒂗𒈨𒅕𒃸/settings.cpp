@@ -88,7 +88,7 @@ UnicodeFile OpenUserLayoutFile() {
 }
 
 UnicodeFile OpenUserFontsFile() {
-  return UnicodeFile(AppDataFile("fonts.txt"));
+  return UnicodeFile(AppDataFile("font_fallback.txt"));
 }
 
 Font GetUserLatinFont() {

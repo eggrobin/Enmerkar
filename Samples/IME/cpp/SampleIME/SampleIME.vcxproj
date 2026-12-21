@@ -130,7 +130,7 @@
     <ResourceCompile Include="SampleIME.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="𒂊𒂗𒈨𒅕𒃸\fonts.txt" />
+    <Text Include="𒂊𒂗𒈨𒅕𒃸\font_fallback.txt" />
     <Text Include="𒂗𒈨𒅕𒃸\layout_azertŋ.txt" />
     <Text Include="𒂗𒈨𒅕𒃸\layout_qwertz.txt" />
     <Text Include="𒂗𒈨𒅕𒃸\layout_qwertŋ.txt" />
