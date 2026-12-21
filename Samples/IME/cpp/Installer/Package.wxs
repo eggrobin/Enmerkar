@@ -12,7 +12,7 @@
 
     <Feature Id="Main">
       <Component Directory="FontsFolder">
-        <File Source="C:\Users\robin\Projects\Unicode\archaic-numerals\NotoSansCuneiform-egg.ttf" TrueType="yes"/>
+        <File Source="..\..\..\..\fonts\Enmerkar.ttf" TrueType="yes"/>
       </Component>
       <Component Directory="FontsFolder">
         <File Source="C:\Users\robin\Projects\Unicode\archaic-numerals\ArchaicCuneiformNumerals.ttf" TrueType="yes"/>
