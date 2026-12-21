@@ -316,7 +316,7 @@
 				CODE_SIGN_ENTITLEMENTS = mac/Enmerkar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_ASSET_PATHS = "\"mac/Preview Content\"";
 				DEVELOPMENT_TEAM = ZWWLMXTD64;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -329,7 +329,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = "𒀭𒄑𒉈𒂵𒈩";
+				MARKETING_VERSION = "𒌨𒀭𒉣𒃲";
 				OBJROOT = build;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mockingbirdnest.inputmethod.Enmerkar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -349,7 +349,7 @@
 				CODE_SIGN_ENTITLEMENTS = mac/Enmerkar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_ASSET_PATHS = "\"mac/Preview Content\"";
 				DEVELOPMENT_TEAM = ZWWLMXTD64;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -362,7 +362,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = "𒀭𒄑𒉈𒂵𒈩";
+				MARKETING_VERSION = "𒌨𒀭𒉣𒃲";
 				PRODUCT_BUNDLE_IDENTIFIER = com.mockingbirdnest.inputmethod.Enmerkar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
