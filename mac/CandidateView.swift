@@ -15,7 +15,7 @@ struct CandidateView: View {
         : Color.black;
         
         let fonts =
-        [CTFontCreateWithName("NotoSansCuneiform-egg" as CFString, 20, nil),
+        [CTFontCreateWithName("Enmerkar" as CFString, 20, nil),
          CTFontCreateWithName("ArchaicCuneiformNumerals" as CFString, 20, nil)]
         var candidateFont = fonts[0];
         for font in fonts {
