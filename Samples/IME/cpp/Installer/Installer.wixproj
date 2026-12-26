@@ -1,9 +1,7 @@
 ﻿<Project Sdk="WixToolset.Sdk/5.0.2">
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+  <PropertyGroup>
     <SuppressIces>ICE30</SuppressIces>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <SuppressIces>ICE30</SuppressIces>
+    <Platforms>x64</Platforms>
   </PropertyGroup>
   <PropertyGroup>
     <OutputName>Enmerkar</OutputName>
