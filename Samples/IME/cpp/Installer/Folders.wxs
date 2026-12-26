@@ -4,6 +4,7 @@
       <Directory Id="INSTALLFOLDER" Name="!(bind.Property.Manufacturer)\!(bind.Property.ProductName)">
         <Directory Id="InstallFolderx64" Name="x64"></Directory>
         <Directory Id="InstallFolderWin32" Name="Win32"></Directory>
+        <Directory Id="InstallFolderARM64" Name="ARM64"></Directory>
       </Directory>
     </StandardDirectory>
   </Fragment>
