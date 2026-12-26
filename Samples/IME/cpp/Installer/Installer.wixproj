@@ -1,10 +1,11 @@
 ﻿<Project Sdk="WixToolset.Sdk/5.0.2">
   <PropertyGroup>
     <SuppressIces>ICE30</SuppressIces>
-    <Platforms>x64</Platforms>
+    <Platforms>x64;ARM64</Platforms>
   </PropertyGroup>
   <PropertyGroup>
     <OutputName>Enmerkar</OutputName>
+    <OutputName Condition="$(Platform)==ARM64">Enmerkar (ARM64)</OutputName>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="enmerkar.bmp" />

@@ -47,9 +47,11 @@
       <Component Directory="InstallFolderWin32">
         <File Source="..\Release\Win32\SampleIME.dll" SelfRegCost="1"></File>
       </Component>
+      <?if $(sys.BUILDARCH) = arm64 ?>
       <Component Directory="InstallFolderARM64">
         <File Source="..\Release\ARM64\SampleIME.dll" SelfRegCost="1"></File>
       </Component>
+      <?endif ?>
     </Feature>
     <InstallExecuteSequence>
       <Custom Action="AddAkkXsux" Before="SelfRegModules" Condition="REMOVE&lt;&gt;&quot;ALL&quot;"/>
